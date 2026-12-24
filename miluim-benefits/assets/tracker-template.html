@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סל ההטבות שלי · מילואים</title>
+<style>
+:root{
+  --bg:#f7f8fa; --card:#ffffff; --ink:#14181f; --muted:#5b6472; --line:#e3e6eb;
+  --accent:#0f7b7b; --accent-soft:#e2f3f2; --warn:#b4541a; --warn-soft:#fbeee4;
+  --ok:#2e7d32; --ok-soft:#e6f3e7; --info:#2f5fb3; --info-soft:#e7eefa; --na:#8a93a0;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1216; --card:#171b21; --ink:#e8ebef; --muted:#9aa3af; --line:#2a3039;
+    --accent:#4cc3bd; --accent-soft:#163533; --warn:#f0a36b; --warn-soft:#3a2516;
+    --ok:#7fcf84; --ok-soft:#1b311d; --info:#8fb1ee; --info-soft:#1a2740; --na:#6d7580;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1216; --card:#171b21; --ink:#e8ebef; --muted:#9aa3af; --line:#2a3039;
+  --accent:#4cc3bd; --accent-soft:#163533; --warn:#f0a36b; --warn-soft:#3a2516;
+  --ok:#7fcf84; --ok-soft:#1b311d; --info:#8fb1ee; --info-soft:#1a2740; --na:#6d7580;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Hebrew",Arial,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:28px;margin:0 0 4px}
+h2{font-size:20px;margin:36px 0 12px}
+.sub{color:var(--muted);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi .n{font-size:30px;font-weight:700;line-height:1.1}
+.kpi .l{color:var(--muted);font-size:13px;margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 0;overflow:hidden}
+.act{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-top:1px solid var(--line)}
+.act:first-child{border-top:0}
+.act input{margin-top:5px;width:18px;height:18px;accent-color:var(--accent);flex:none}
+.act .t{font-weight:600}
+.act .d{color:var(--muted);font-size:14px}
+.act.done .t{text-decoration:line-through;color:var(--muted)}
+.due{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--warn-soft);color:var(--warn);margin-inline-start:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.ben{display:grid;grid-template-columns:1fr 170px;gap:12px;padding:16px;border-top:1px solid var(--line)}
+.ben:first-child{border-top:0}
+.ben h3{margin:0;font-size:17px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;margin-inline-start:6px;vertical-align:middle}
+.tag.auto{background:var(--ok-soft);color:var(--ok)}
+.tag.claim{background:var(--warn-soft);color:var(--warn)}
+.tag.check{background:var(--info-soft);color:var(--info)}
+.val{font-weight:700;margin:4px 0}
+.row{font-size:14px;margin:2px 0}
+.row b{color:var(--muted);font-weight:600}
+.ben a{color:var(--accent)}
+.mine{font-size:13px;background:var(--accent-soft);border-radius:8px;padding:6px 10px;margin-top:8px}
+select{width:100%;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px}
+.st-got{border-inline-start:4px solid var(--ok)}
+.st-doing{border-inline-start:4px solid var(--warn)}
+.st-na{opacity:.55}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;padding:10px 12px;border-top:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;border-top:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{color:var(--muted);font-size:13px;padding:10px 16px}
+dl{margin:0}
+dt{font-weight:700;margin-top:10px}
+dd{margin:0;color:var(--muted);font-size:14px}
+.src{font-size:13px;color:var(--muted)}
+.src a{color:var(--accent);word-break:break-all}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+button.reset{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px}
+@media (max-width:640px){
+  .ben{grid-template-columns:1fr}
+  h1{font-size:23px}
+  th:nth-child(3),td:nth-child(3){display:none}
+}
+@media print{.chips,button.reset,select{display:none}.ben{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <div>
+      <h1>סל ההטבות שלי · מילואים</h1>
+      <div class="sub">[שם] · מדרג [א'+/א'/ב'] · ילדים [גילאים] · ימי שמ"פ: 2023 [ ] · 2024 [ ] · 2025 [ ] · 2026 [ ] · מעודכן [תאריך] · הסטטוסים נשמרים בדפדפן הזה בלבד</div>
+    </div>
+    <button class="reset" id="reset">איפוס סימונים</button>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <h2>לעשות עכשיו</h2>
+  <div class="card" id="actions"></div>
+
+  <h2>כל ההטבות</h2>
+  <div class="chips" id="cats"></div>
+  <div class="chips" id="stfilter"></div>
+  <div class="card" id="benefits"></div>
+
+  <h2>מה כבר התקבל ב-2026</h2>
+  <div class="card" id="ledger"></div>
+
+  <h2>מונחים</h2>
+  <div class="card" style="padding:6px 16px 16px"><dl id="gloss"></dl></div>
+
+  <h2>מקורות</h2>
+  <div class="src" id="sources"></div>
+</div>
+
+<script>
+const KPIS=[
+ {n:"[ימים]",l:"ימי שמ\"פ ב-2026 לפי האזור האישי באתר המילואים"},
+ {n:"₪[סכום]",l:"שווי משוער של הטבות 2026 (אוטומטי ועם הגשה)"},
+ {n:"[נקודות]",l:"נקודות זיכוי לשנת המס הבאה לפי אישור 39ב"},
+ {n:"31.12.2026",l:"סגירת תביעות המלחמה בקרן הסיוע ותקופות מענק המחזורים עד ספטמבר-אוקטובר 2026"}
+];
+const ACTIONS=[
+ {id:"a1",t:"להגיש לקרן הסיוע את כל תביעות המלחמה",d:"טיפול רגשי, זוגי, טיפול נפשי ללוחמים, בייביסיטר, תיקוני בית, ציוד, קייטנות 2024 ו-2025, מענקי בן או בת זוג. עם קבלות.",due:"עד 31.12.2026"},
+ {id:"a2",t:"עצמאי: לבדוק מענק מחזורים",d:"כל התקופות עד ספטמבר-אוקטובר 2026. הבסיס לספטמבר עד דצמבר הוא 2022, ועוד 5%. לבדוק קשר סיבתי לפני הגשה.",due:"עד 31.12.2026"},
+ {id:"a3",t:"לוודא שהמעסיק תבע את כל ימי השירות מביטוח לאומי",d:"להשוות את רשימת התביעות לטופס 3010, ולשלוח 3010 מעודכן לשכר.",due:"החודש"},
+ {id:"a4",t:"לבדוק שהמענקים האוטומטיים נכנסו",d:"כלכלת בית, הוצאות אישיות, משפחה, Fighter ושובר נופש, מול האזור האישי וכרטיס כאל.",due:"החודש"},
+ {id:"a5",t:"לשמור קבלות של 2026",d:"בייביסיטר (עד שנה מכל תשלום), קייטנות, טיפול נפשי אצל מטפל עם רישיון (עד סוף 2027).",due:"שוטף"},
+ {id:"a6",t:"בינואר: אישור 39ב וטופס 101 למעסיק",d:"נקודות זיכוי לפי ימי השנה הקודמת.",due:"ינואר"},
+ {id:"a7",t:"להוציא תעודת משרת מילואים פעיל",d:"הנחות בדרכון, ברישיון, בגנים לאומיים ובארנונה.",due:"החודש"}
+];
+// fit: yes = eligible per your data, check = depends on something unknown, no = most likely not
+const BEN=[
+ {c:"תשלומים",n:"תגמולי מילואים (השכר בזמן שירות)",v:"שכר ברוטו של 3 החודשים האחרונים חלקי 90, ליום. מינימום ₪328.76 ומקסימום ₪1,730.33 ליום",e:"כל יום שירות",h:"המעסיק ממשיך לשלם שכר ותובע מביטוח לאומי, עם טופס 3010 כל חודש. עצמאי תובע בעצמו",t:"auto",fit:"check",def:"todo",m:"[למלא: המצב שלך]",s:"S9"},
+ {c:"תשלומים",n:"תגמול נוסף (שנתי)",v:"10 עד 14.5 ימים: ₪1,452 · 15 עד 19.5: ₪2,904 · 20 עד 36.5: ₪4,356 · 37 ומעלה: ₪5,808. נטו",e:"לפי ימים בשנה, כל סוג צו",h:"אוטומטי מרשות המסים לחשבון הבנק הרשום בצה\"ל",t:"auto",fit:"check",def:"todo",m:"[למלא: המצב שלך]",s:"S3"},
+ {c:"תשלומים",n:"תגמול מיוחד (יומי)",v:"ב-2026 מהיום ה-61: מדרג א' ₪113 ליום, א'+ ₪133, ג' ₪60",e:"ימי צו 8 מהמלחמה נספרים ל-60",h:"אוטומטי ממופ\"ת ב-1.5.2027",t:"auto",fit:"check",def:"todo",m:"[למלא: המצב שלך]",s:"S1"},
+ {c:"מענקי 2026",n:"מענק כלכלת הבית",v:"₪1,250 בשנה",e:"משרת מילואים פעיל",h:"אוטומטי, בספטמבר",t:"auto",fit:"check",def:"todo",m:"[למלא: המצב שלך]",s:"S6"},
+ {c:"מענקי 2026",n:"מענק כלכלת הבית מוגדל",v:"מדרג א': ₪1,065 (א'+: ₪1,250). ל-2026 בלבד",e:"45 ימים ב-2026, מדרגים א'+ עד ב'",h:"אוטומטי ממופ\"ת",t:"auto",fit:"check",def:"todo",m:"[למלא: המצב שלך]",s:"S1"},
+ {c:"מענקי 2026",n:"מענק הוצאות אישיות",v:"₪39 ליום במדרג א', ₪46 ב-א'+, ₪31 ב-ג'",e:"40 ימים. ימי המלחמה נספרים, ולכן כל יום משולם",h:"אוטומטי ממופ\"ת, חודש בחודשו",t:"auto",fit:"check",def:"todo",m:"[למלא: המצב שלך]",s:"S1"},
+ {c:"מענקי 2026",n:"מענק משפחה מוגדל",v:"₪71 ליום במדרג א', ₪83 ב-א'+, ₪60 ב-ג'",e:"40 ימים וילד עד גיל 14",h:"אוטומטי ממופ\"ת, חודש בחודשו",t:"auto",fit:"check",def:"todo",m:"[למלא: המצב שלך]",s:"S1"},
+ {c:"מענקי 2026",n:"שובר נופש 2026",v:"מדרג א' עם ילד מתחת ל-14: ₪2,925, ועוד כ-₪65 ליום בימים 46 עד 60, עד ₪3,900",e:"45 ימים ב-2026",h:"נטען לכרטיס כאל. לינה בישראל בלבד, לא דרך Booking או Airbnb",t:"auto",fit:"check",def:"todo",m:"[למלא: המצב שלך]",s:"S5"},
+ {c:"מענקי 2026",n:"כרטיס Fighter (ארנק דיגיטלי)",v:"מדרג א': ₪40 ליום בימים 1 עד 30, ₪100 בימים 31 עד 45, ₪60 מהיום ה-46. תקרה ₪4,250",e:"10 ימים, מדרגים א'+ עד ב'",h:"נטען לכרטיס כאל",t:"auto",fit:"check",def:"todo",m:"[למלא: המצב שלך]",s:"S1"},
+ {c:"מענקי 2026",n:"השתתפות בקייטנות",v:"₪500 על הילד הראשון ו-₪250 על כל ילד נוסף, עד ₪2,000 בשנה",e:"מדרגים א'+ עד ב', 20 ימים, מתוכם 3 בתקופת קייטנות (תשרי 22.9 עד 2.10, חנוכה 6.12 עד 12.12). ילד מתחת ל-16",h:"דרך קרן הסיוע, עם קבלות",t:"claim",fit:"check",def:"todo",m:"[למלא: המצב שלך]",s:"S1"},
+ {c:"מענקי 2026",n:"שוברי המלחמה הקודמים",v:"מערך לוחם עם ילד מתחת ל-14: ₪4,500 לכל שובר",e:"שובר 1: 60 ימי צו 8 בין 7.10.23 ל-31.12.25. שובר 2: עוד 60 ימי צו 8 בשנת 2025",h:"נטען לכרטיס כאל",t:"check",fit:"check",def:"todo",m:"[למלא: המצב שלך]",s:"S5"},
+ {c:"קרן הסיוע",n:"תביעות מלחמה (צו 8, 2023 עד 2025)",v:"מערך לוחם: טיפול רגשי ₪1,500 · זוגי ₪1,500 · תיקוני בית ₪1,500 · ציוד עד ₪2,000 · בייביסיטר ₪100 ליום, עד ₪2,000 לחודש",e:"ימי צו 8. לטיפולים: 30 ימים לפחות",h:"באתר המילואים, עם קבלות",t:"claim",fit:"check",def:"todo",m:"[למלא: המצב שלך]",s:"S2"},
+ {c:"קרן הסיוע",n:"פיצוי לעצמאים (עוסק מורשה)",v:"השלמת הכנסה או פיצוי על נזק עקיף",e:"עוסק שהכנסותיו נפגעו בגלל השירות",h:"קרן הסיוע או מסלול רשות המסים ב-gov.il",t:"claim",fit:"check",def:"todo",m:"[למלא: המצב שלך]",s:"GV"},
+ {c:"קרן הסיוע",n:"מענק לבת זוג שלא עבדה (תקופת המלחמה)",v:"₪4,500",e:"45 ימי צו 8 וילד מתחת לגיל 14",h:"באתר המילואים",t:"claim",fit:"check",def:"todo",m:"[למלא: המצב שלך]",s:"S2"},
+ {c:"קרן הסיוע",n:"מענק הארכת חופשת לידה (תקופת המלחמה)",v:"עד ₪10,700 ללידה",e:"בת הזוג לא חזרה לעבודה 21 ימים אחרי דמי הלידה, בזמן שירתת",h:"דרך קרן הסיוע",t:"claim",fit:"check",def:"todo",m:"[למלא: המצב שלך]",s:"S2"},
+ {c:"קרן הסיוע",n:"בייביסיטר 2026",v:"מדרג א': ₪100 ליום, עד ₪8,000 בשנה",e:"ילד מתחת ל-14, אחרי 16:00 בימי לימודים, 10 ימים רצופים",h:"באתר המילואים, עם קבלות",t:"claim",fit:"check",def:"todo",m:"[למלא: המצב שלך]",s:"S2"},
+ {c:"קרן הסיוע",n:"אובדן הכנסה של בת הזוג",v:"עד ₪10,000 בחודש ו-₪40,000 בשנה (ברוטו). ב-2026 במדרג א': עד 90% מהפגיעה המחושבת",e:"ילד משותף מתחת ל-14. רק על ימים שבהם הייתה חפיפה מלאה לשירות. 2026: שירות של 10 ימים רצופים. המלחמה: צו 8 בלבד",h:"באתר המילואים, עם אישור רואה חשבון על ירידה בהכנסות או במחזור",t:"claim",fit:"check",def:"todo",m:"[למלא: המצב שלך]",s:"S2"},
+ {c:"קרן הסיוע",n:"מענק חד פעמי לבת זוג עצמאית",v:"₪6,500 (240 ימי צו 8 ומעלה), ₪4,800 (120 ימים ומעלה). חייב במס",e:"בן זוג במערך הלוחם. רק אחרי שבת הזוג קיבלה פיצוי מקרן הסיוע על ירידה במחזורים",h:"באתר המילואים, עם אישור ניכוי מס במקור",t:"claim",fit:"check",def:"todo",m:"[למלא: המצב שלך]",s:"S2"},
+ {c:"קרן הסיוע",n:"טיפול נפשי ללוחמים (תקופת המלחמה)",v:"80% מהעלות, עד ₪240 למפגש. הורה לילד עד גיל 18: עד 22 מפגשים, ₪5,280",e:"מערך לוחם עם 120 ימי צו 8 ומעלה. מטפל עם רישיון בלבד",h:"באתר המילואים, עם קבלות ומספר רישיון של המטפל",t:"claim",fit:"check",def:"todo",m:"[למלא: המצב שלך]",s:"S2"},
+ {c:"קרן הסיוע",n:"טיפול נפשי (2026)",v:"80% מעלות הטיפול, עד ₪240 למפגש. במדרג א' עם 1 עד 3 ילדים: עד 18 מפגשים, ₪4,320. גם לבת הזוג ולילדים",e:"50 ימים ב-2026, מדרגים א'+ עד ב'",h:"ההגשה עוד לא נפתחה. אפשר לממש עד סוף 2027",t:"claim",fit:"check",def:"todo",m:"[למלא: המצב שלך]",s:"S1"},
+ {c:"קרן הסיוע",n:"תיקונים, ציוד וחופשה שבוטלה (2026)",v:"תיקוני בית עד ₪500 בשנה (מדרג א') · ציוד עד ₪1,000 (צריך מכתב ממפקד בדרגת סא\"ל) · חופשה שבוטלה עד ₪5,000",e:"חופשה: רק בקריאה בהתראה של פחות משבועיים",h:"באתר המילואים, עם קבלות",t:"claim",fit:"check",def:"todo",m:"[למלא: המצב שלך]",s:"S2"},
+ {c:"מס",n:"נקודות זיכוי ללוחמי מילואים",v:"50 עד 54 ימים: 1 · כל 5 ימים נוספים: רבע נקודה · 65 עד 69: 1.75 · 70 עד 74: 2. נקודה = ₪2,904",e:"שירות מזכה לפי אישור 39ב, ימי השנה הקודמת",h:"אישור 39ב וטופס 101 למעסיק",t:"check",fit:"check",def:"todo",m:"[למלא: המצב שלך]",s:"S8"},
+ {c:"רשות מקומית",n:"הנחה בארנונה",v:"עד 5%",e:"משרת מילואים פעיל. כל מועצה מחליטה",h:"מחלקת הארנונה ברשות המקומית, עם התעודה",t:"claim",fit:"check",def:"todo",m:"[למלא: המצב שלך]",s:"KZ1"},
+ {c:"משפחה",n:"הנחה במעונות יום",v:"דרגת סבסוד אחת טובה יותר",e:"60 ימים בשנת 2025, לתשפ\"ז",h:"בקשה מקוונת ב-gov.il",t:"check",fit:"check",def:"todo",m:"[למלא: המצב שלך]",s:"BZ"},
+ {c:"משפחה",n:"ימי היעדרות בתשלום לבת הזוג",v:"61 עד 90 ימי שירות: 4 ימים",e:"ילד מתחת לגיל 14, בת זוג שכירה",h:"מהמעסיק של בת הזוג, עם טופס 3010",t:"check",fit:"check",def:"todo",m:"[למלא: המצב שלך]",s:"LL"},
+ {c:"עבודה",n:"הגנה מפיטורים וימי חופשה שנדחים",v:"60 יום הגנה אחרי השירות (שירתת 60 ימים בשנה). ימי חופשה שלא נוצלו עוברים לשנתיים",e:"לחופשה: 5 ימים רצופים",h:"אוטומטי, לפי חוק",t:"auto",fit:"check",def:"todo",m:"[למלא: המצב שלך]",s:"HS"},
+ {c:"הנחות ותעודות",n:"הנחות עם תעודת משרת פעיל",v:"50% על אגרת דרכון · רישיון נהיגה ב-₪14 · 25% בגנים לאומיים · מוזיאונים",e:"משרת מילואים פעיל",h:"תעודה מ-ishurim.prat.idf.il",t:"claim",fit:"check",def:"todo",m:"[למלא: המצב שלך]",s:"S7"},
+ {c:"הנחות ותעודות",n:"מועדוני הטבות",v:"\"בהצדעה\" ו\"חבר\". עם Fighter: 15% הנחה בטעינה בהצדעה",e:"משרת מילואים פעיל",h:"הרשמה באתרי המועדונים",t:"claim",fit:"check",def:"todo",m:"[למלא: המצב שלך]",s:"S7"},
+ {c:"דיור",n:"הנחה בקרקע מרמ\"י",v:"10% עד 35%, עד ₪150,000 ללוחם, פעם אחת",e:"משרת פעיל, או 80 ימים ב-6 שנים",h:"תצהיר ותעודה במכרז של רמ\"י",t:"check",fit:"check",def:"todo",m:"[למלא: המצב שלך]",s:"KZ2"},
+ {c:"לימודים",n:"מלגות ושכר לימוד",v:"לפי מדרג",e:"סטודנטים עם 50 ימים",h:"קרן הסיוע",t:"check",fit:"check",def:"todo",m:"[למלא: המצב שלך]",s:"S2"}
+];
+const LEDGER=[
+ ["[תאריך]","[מה התקבל]","0","[פירוט]"]
+];
+const GLOSS=[
+ ["שמ\"פ","יום של שירות מילואים פעיל. בשירות רציף כל יום קלנדרי נספר, גם ימי חופש בין משמרות."],
+ ["צו 8 / חירום","קריאה לשירות בחירום. הטבות המלחמה (2023 עד 2025) ניתנות רק על ימי צו 8."],
+ ["מדרג פעילות","הדרגה של היחידה, מא'+ (גדודים לוחמים) ועד ה' (מפקדות)."],
+ ["משרת מילואים פעיל","מי ששירת 20 ימים ב-3 שנים (15 ימים ביחידה לוחמת). התנאי לתעודה ולהנחות."],
+ ["טופס 3010","אישור רשמי על ימי שירות מאתר המילואים. המעסיק צריך אותו כדי לתבוע את השכר מביטוח לאומי."],
+ ["מופ\"ת","יחידת התשלומים של צה\"ל. משלמת את המענקים לחשבון הבנק שרשום בצה\"ל."],
+ ["תגמולי / נוסף / מיוחד","תגמולי מילואים = השכר על כל יום. תגמול נוסף = סכום שנתי לפי מספר הימים. תגמול מיוחד = תוספת ליום מעל סף ימים שנקבע כל שנה (ב-2026 מהיום ה-61)."],
+ ["קרן הסיוע","קרן של צה\"ל שמחזירה הוצאות לפי הגשה עם קבלות. לא אוטומטית."],
+ ["נקודת זיכוי","הנחה במס הכנסה. נקודה אחת שווה ₪2,904 בשנה."]
+];
+const SRC={
+ S1:["מדיניות 2026, אתר המילואים","https://www.miluim.idf.il/articles-list/מדיניות-2026/"],
+ S2:["קרן הסיוע, אתר המילואים","https://www.miluim.idf.il/articles-list/קרן-הסיוע-למשרתי-המילואים"],
+ S3:["תגמולים, אתר המילואים","https://www.miluim.idf.il/articles-list/תגמולים-2025"],
+ S4:["כרטיס Fighter","https://www.miluim.idf.il/articles-list/כרטיס-fighter-הארנק-הדיגיטלי"],
+ S5:["שוברי נופש","https://www.miluim.idf.il/articles-list/שוברים-שגרה-שוברי-הנופש-למשרתי-המילואים"],
+ S6:["משרת מילואים פעיל","https://www.miluim.idf.il/articles-list/משרת-מילואים-פעיל"],
+ S7:["רשימת הטבות, אתר המילואים","https://www.miluim.idf.il/benefits-list/"],
+ S8:["נקודות זיכוי, רשות המסים","https://www.gov.il/he/pages/pa181225-1"],
+ S9:["שיעורי תגמולים, ביטוח לאומי","https://www.btl.gov.il/benefits/Reserve_Service/Pages/שיעורי%20הקצבה.aspx"],
+ KZ1:["הנחה בארנונה, כל זכות","https://www.kolzchut.org.il/he/הנחה_בארנונה_לחיילי_מילואים"],
+ KZ2:["הנחה בקרקע, כל זכות","https://www.kolzchut.org.il/he/הנחה_לחייל_מילואים_ברכישת_קרקע_למגורים"],
+ LL:["זכויות בני זוג 2026","https://lipkerlaw.co.il/reservists-and-spouses-rights-labor-law-2026/"],
+ BZ:["מעונות יום, ביזפורטל","https://www.bizportal.co.il/general/news/article/20036345"],
+ HS:["צו ההרחבה, ההסתדרות","https://www.histadrut.org.il/news/הטבות-המילואים-הופכות-לקבועות-הגנה-מפ/"],
+ GV:["מענק לעוסקים משרתי מילואים, gov.il","https://www.gov.il/he/service/grant-for-reservists"]
+};
+const ST={todo:"לא התחלתי",doing:"בטיפול",got:"התקבל",na:"לא רלוונטי"};
+const FIT={yes:["זכאי לפי הנתונים","auto"],check:["תלוי בבדיקה","check"],no:["כנראה לא זכאי","claim"]};
+const TYPE={auto:"אוטומטי",claim:"צריך להגיש",check:"לבדוק קודם"};
+const KEY="miluim-tracker-template-v1";
+let S={};
+try{S=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){S={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+function kpis(){
+  const got=BEN.filter((b,i)=>(S["b"+i]||b.def)==="got").length;
+  const open=ACTIONS.filter(a=>!S[a.id]).length;
+  $("kpis").innerHTML=KPIS.map(k=>`<div class="kpi"><div class="n">${esc(k.n)}</div><div class="l">${esc(k.l)}</div></div>`).join("")+
+   `<div class="kpi"><div class="n">${open} / ${ACTIONS.length}</div><div class="l">פעולות פתוחות · ${got} הטבות סומנו "התקבל"</div></div>`;
+}
+function actions(){
+  $("actions").innerHTML=ACTIONS.map(a=>`<label class="act ${S[a.id]?"done":""}"><input type="checkbox" data-a="${a.id}" ${S[a.id]?"checked":""}><div><div class="t">${esc(a.t)}<span class="due">${esc(a.due)}</span></div><div class="d">${esc(a.d)}</div></div></label>`).join("");
+  $("actions").querySelectorAll("input").forEach(x=>x.onchange=()=>{S[x.dataset.a]=x.checked;save();actions();kpis();});
+}
+let fCat="הכל",fSt="הכל";
+function chips(){
+  const cats=["הכל",...new Set(BEN.map(b=>b.c))];
+  $("cats").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===fCat}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  $("cats").querySelectorAll("button").forEach(b=>b.onclick=()=>{fCat=b.dataset.c;chips();list();});
+  const sts=["הכל",...Object.values(ST)];
+  $("stfilter").innerHTML=sts.map(c=>`<button class="chip" aria-pressed="${c===fSt}" data-s="${esc(c)}">${esc(c)}</button>`).join("");
+  $("stfilter").querySelectorAll("button").forEach(b=>b.onclick=()=>{fSt=b.dataset.s;chips();list();});
+}
+function list(){
+  const rows=BEN.map((b,i)=>({b,i,st:S["b"+i]||b.def})).filter(r=>(fCat==="הכל"||r.b.c===fCat)&&(fSt==="הכל"||ST[r.st]===fSt));
+  $("benefits").innerHTML=rows.length?rows.map(({b,i,st})=>{
+    const src=SRC[b.s];
+    return `<div class="ben st-${st}"><div>
+      <h3>${esc(b.n)}<span class="tag ${b.t==="auto"?"auto":b.t==="claim"?"claim":"check"}">${TYPE[b.t]}</span><span class="tag ${FIT[b.fit][1]}">${FIT[b.fit][0]}</span></h3>
+      <div class="val">${esc(b.v)}</div>
+      <div class="row"><b>תנאי:</b> ${esc(b.e)}</div>
+      <div class="row"><b>איך:</b> ${esc(b.h)}</div>
+      <div class="mine"><b>אצלך:</b> ${esc(b.m)}</div>
+      ${src?`<div class="row src">מקור: <a href="${esc(src[1])}" target="_blank" rel="noopener">${esc(src[0])}</a></div>`:""}
+    </div><div><select data-b="${i}" aria-label="סטטוס">${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${k===st?"selected":""}>${v}</option>`).join("")}</select></div></div>`;
+  }).join(""):`<div class="note">אין הטבות בסינון הזה.</div>`;
+  $("benefits").querySelectorAll("select").forEach(x=>x.onchange=()=>{S["b"+x.dataset.b]=x.value;save();list();kpis();});
+}
+function ledger(){
+  const tot=LEDGER.reduce((x,r)=>x+(parseFloat(String(r[2]).replace(/,/g,""))||0),0);
+  $("ledger").innerHTML=`<table><thead><tr><th>תאריך</th><th>מה</th><th>פירוט</th><th>₪</th></tr></thead><tbody>${
+    LEDGER.map(r=>`<tr><td class="num">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[3])}</td><td class="num">${esc(r[2])}</td></tr>`).join("")
+  }<tr><td></td><td><b>סה"כ (ברוטו)</b></td><td></td><td class="num"><b>${tot.toLocaleString("he-IL")}</b></td></tr></tbody></table>
+  <div class="note">מקור: האזור האישי באתר המילואים, לפי תלושי צה"ל. השכר על ימי המילואים עובר דרך המשכורת ולא מופיע כאן.</div>`;
+}
+function gloss(){$("gloss").innerHTML=GLOSS.map(g=>`<dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd>`).join("");}
+function sources(){
+  $("sources").innerHTML=Object.values(SRC).map(s=>`<div><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></div>`).join("")+
+   `<div style="margin-top:8px">הסכומים נבדקו מול אתר המילואים בדצמבר 2026. לבדוק שוב לפני הגשה.</div>`;
+}
+$("reset").onclick=()=>{if(confirm("לאפס את כל הסימונים?")){S={};save();render();}};
+function render(){kpis();actions();chips();list();ledger();gloss();sources();}
+render();
+</script>
+</body>
+</html>

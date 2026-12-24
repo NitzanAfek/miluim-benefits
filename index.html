@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מיצוי זכויות מילואים עם קלוד</title>
+<meta name="claude:search" content="בריף קצר בעברית לפינת טכנולוגיה שבועית על סקיל ל-Claude שעוזר למשרתי מילואים למצות זכויות והטבות לפני סוף השנה. מציג את המועד האחרון, את שלבי העבודה של הסקיל, מה הוא כולל, מה לבדוק לפני 31.12 ואיך מתקינים אותו. עמוד לבן ונקי עם הדגשה צהובה וזרימת שלבים.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--muted:light-dark(#4a5562,#a7b0ba);--line:light-dark(#e3e7ec,#26303a);--card:light-dark(#f6f8fa,#161d24);--slab:#ffd84a;--slabink:#101418;--slate:light-dark(#3b4754,#c3ccd5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,Heebo,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:0 auto;padding:28px 18px 56px}
+.kicker{color:var(--muted);font-size:14px;font-weight:500}
+h1{font-size:clamp(32px,5.4vw,50px);line-height:1.08;margin:8px 0 12px;font-weight:800}
+.lead{font-size:18px;max-width:60ch;margin:0 0 22px;color:var(--slate)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:stretch}
+.slab{background:var(--slab);color:var(--slabink);border-radius:16px;padding:22px}
+.slab .big{font-size:clamp(44px,8vw,72px);font-weight:800;line-height:1}
+.slab p{margin:10px 0 0;font-size:16px}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.step b{display:block;font-size:17px}
+.step span{color:var(--muted);font-size:14px}
+.step i{font-style:normal;font-weight:800;color:var(--muted);font-size:13px}
+h2{font-size:24px;margin:38px 0 12px;line-height:1.2}
+ul{margin:0;padding-inline-start:20px}
+li{margin:6px 0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.box{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.box h3{margin:0 0 8px;font-size:18px}
+.mine{border-inline-start:6px solid var(--slab);padding:10px 16px;background:var(--card);border-radius:10px;margin-top:16px}
+code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14px;overflow-wrap:anywhere;direction:ltr;unicode-bidi:embed}
+.prompt{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.prompt q{flex:1 1 280px;font-weight:500;quotes:none}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+button:focus-visible{outline:3px solid var(--slab);outline-offset:2px}
+.fine{color:var(--muted);font-size:13.5px;margin-top:34px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:760px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style>.dl{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 24px}.dl a{display:inline-block;padding:13px 20px;border-radius:12px;font-weight:800;text-decoration:none;background:var(--ink);color:var(--bg)}.dl a.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}ol.steps{padding-inline-start:22px}ol.steps li{margin-bottom:8px}</style></head>
+<body>
+<main>
+  <div class="kicker">פינת הטכנולוגיה · דצמבר 2026</div>
+  <h1>כלי לקלוד שממצה לכם את זכויות המילואים</h1>
+  <p class="lead">קלוד עובר על הנתונים שלכם, מוצא כל הטבה שמגיעה לכם, אוסף קבלות מהמייל וממלא איתכם את הטפסים. אתם רק מקלידים ת"ז וחותמים.</p>
+
+  <div class="dl"><a href="miluim-benefits.zip" download>⬇ להורדת הכלי</a><a class="sec" href="#install">איך מתקינים</a></div>
+
+  <section class="hero">
+    <div class="slab">
+      <div class="big">31.12.2026</div>
+      <p><b>נסגרות כל תביעות המלחמה בקרן הסיוע</b> (ימי צו 8 בין 7.10.23 ל-31.12.25), וגם תקופות מענק המחזורים לעצמאים עד ספטמבר-אוקטובר 2026. מה שלא הוגש, הולך לאיבוד.</p>
+    </div>
+    <div class="flow" id="flow" aria-label="שלבי העבודה של הכלי"></div>
+  </section>
+
+  <div class="mine"><b>מה זה עשה אצלי:</b> מצא החזרים שלא ידעתי שמגיעים לי, אסף קבלות מהמייל, הגיש איתי 5 בקשות לקרן הסיוע, עזר לנסח ולהגיש השגה לרשות המסים, ותפס עדכון של רשות המסים מדצמבר 2026 שמשנה את חישוב המענק לעצמאים.</div>
+
+  <h2>מה לבדוק לפני 31.12</h2>
+  <ul id="checklist"></ul>
+
+  <h2>מה יש בכלי</h2>
+  <div class="cols" id="inside"></div>
+
+  <h2 id="install">איך מתקינים</h2>
+  <ol class="steps">
+    <li>להוריד את הכלי מהכפתור למעלה. לא צריך לפתוח את הקובץ.</li>
+    <li>להיכנס לקלוד באתר claude.ai. צריך מנוי בתשלום.</li>
+    <li>בהגדרות, בעמוד היכולות (Capabilities), באזור הכישורים (Skills), ללחוץ על העלאה ולבחור את הקובץ שהורדתם.</li>
+    <li>לפתוח שיחה חדשה ולהדביק את המשפט מ"איך מתחילים".</li>
+  </ol>
+  <p class="fine">כדי שקלוד ימלא איתכם טפסים באתרים, צריך גם את התוסף של קלוד לדפדפן כרום. בלי התוסף הוא עדיין ממפה הכל ומכין את הקבצים, ואתם מגישים.</p>
+
+  <h2>איך מתחילים</h2>
+  <div class="prompt">
+    <q id="p">אני מילואימניק. מצרף את טופס 3010 שלי. תבדוק מה מגיע לי עד סוף השנה ומה צריך להגיש.</q>
+    <button id="copy" type="button">העתקה</button>
+  </div>
+
+  <h2>כללי הבטיחות שכתובים בכלי</h2>
+  <ul>
+    <li>קלוד לא מקליד ת"ז, סיסמאות, קודים או מספרי חשבון, ולא חותם בשמכם.</li>
+    <li>לפני כל הגשה הוא מציג טבלה של מה שיוגש ומחכה לאישור שלכם.</li>
+    <li>הוא לא שולח הודעות ומיילים בשמכם בלי אישור מפורש.</li>
+    <li>ממקסם לפי החוק בלבד: לא מגיש על הוצאה שלא הייתה, ולא חותם על הצהרה שאינה נכונה.</li>
+    <li>הנתונים האישיים נשארים אצלכם במחשב.</li>
+  </ul>
+
+  <p class="fine">הסכומים והתנאים נבדקו מול אתר המילואים, אתר השירותים הממשלתיים וביטוח לאומי בדצמבר 2026. הם משתנים כל שנה, וקלוד מתבקש לבדוק שוב לפני כל הגשה. זה לא ייעוץ משפטי או ייעוץ מס.</p>
+</main>
+<script>
+{
+  const flow=[
+    ["איסוף","טופס 3010, אזור אישי באתר המילואים, כרטיס כאל, מייל"],
+    ["מפת זכאות","30 הטבות: אוטומטי, צריך להגיש, או לבדוק קודם"],
+    ["סדר עדיפויות","לפי מועד אחרון ולפי שווי"],
+    ["ראיות","קבלות מהמייל, מביט ומפייבוקס, תיקייה לכל תביעה"],
+    ["הגשה","טבלת תכנון, אישור שלכם, מילוי הטופס"],
+    ["מעקב","דף מעקב אישי, השגות, משימות ינואר"]
+  ];
+  const check=[
+    ["טיפול רגשי עד ₪1,500","נחשב גם עיסוי, רפלקסולוגיה, דיקור, יוגה טיפולית וקואוצ'ינג. ועוד טיפול זוגי עד ₪1,500."],
+    ["טיפול נפשי ללוחמים","80% עד ₪240 למפגש, עד ₪5,280. רק אצל מטפל עם רישיון, ורק על מפגשים שכבר התקיימו."],
+    ["בייביסיטר, תיקוני בית וציוד","בייביסיטר בימי שירות, תיקונים עד ₪1,500, ציוד עד ₪2,000 עם מכתב מסא\"ל."],
+    ["משפחה","קייטנות 2024 ו-2025 עד ₪2,000, מענקים לבן או בת הזוג, הארכת חופשת לידה עד ₪10,700."],
+    ["עצמאים","מענק מחזורים על כל התקופות עד ספטמבר-אוקטובר 2026. מדצמבר 2026 הבסיס לספטמבר עד דצמבר הוא 2022, ועוד 5%."]
+  ];
+  const inside=[
+    ["קטלוג הטבות","30 הטבות עם סכומים, תנאים וקישור למקור הרשמי."],
+    ["החזרי טיפולים","מה נחשב, מה דורש רישיון, ואיך לחלק קבלות בין בקשות בלי לאבד כסף."],
+    ["מענק לעצמאים","הנוסחה, תקופת הבסיס, תקופת הפיצוי, קשר סיבתי, השגה וועדת חריגים."],
+    ["שכר מביטוח לאומי","איך לוודא שהמעסיק תבע את כל ימי השירות."],
+    ["מילוי טפסים","שדות, העלאת קבצים, טפסים שפג תוקפם, וזיהוי הגשה מוצלחת."],
+    ["דף מעקב","תבנית אישית: מה הוגש, מה התקבל ומה נשאר."]
+  ];
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+  document.getElementById("flow").innerHTML=flow.map((f,i)=>`<div class="step"><i>${i+1}</i><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join("");
+  document.getElementById("checklist").innerHTML=check.map(c=>`<li><b>${esc(c[0])}:</b> ${esc(c[1])}</li>`).join("");
+  document.getElementById("inside").innerHTML=inside.map(c=>`<div class="box"><h3>${esc(c[0])}</h3>${esc(c[1])}</div>`).join("");
+  const btn=document.getElementById("copy");
+  btn.addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText(document.getElementById("p").textContent);btn.textContent="הועתק";}
+    catch(e){btn.textContent="סמנו והעתיקו ידנית";}
+    setTimeout(()=>btn.textContent="העתקה",2000);
+  });
+}
+</script>
+</body>
+</html>
