@@ -37,6 +37,7 @@ code{background:var(--card);border:1px solid var(--line);border-radius:6px;paddi
 .prompt q{flex:1 1 280px;font-weight:500;quotes:none}
 button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
 button:focus-visible{outline:3px solid var(--slab);outline-offset:2px}
+main p a,main li a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .fine{color:var(--muted);font-size:13.5px;margin-top:34px;border-top:1px solid var(--line);padding-top:14px}
 @media(max-width:760px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
@@ -68,11 +69,15 @@ button:focus-visible{outline:3px solid var(--slab);outline-offset:2px}
   <h2 id="install">איך מתקינים</h2>
   <ol class="steps">
     <li>להוריד את הכלי מהכפתור למעלה. לא צריך לפתוח את הקובץ.</li>
-    <li>להיכנס לקלוד באתר claude.ai. צריך מנוי בתשלום.</li>
-    <li>בהגדרות, בעמוד היכולות (Capabilities), באזור הכישורים (Skills), ללחוץ על העלאה ולבחור את הקובץ שהורדתם.</li>
-    <li>לפתוח שיחה חדשה ולהדביק את המשפט מ"איך מתחילים".</li>
+    <li><b>מומלץ לבדוק לפני שמתקינים:</b> לגרור את הקובץ לשיחה עם קלוד ולכתוב "תבדוק מה הכלי הזה מורה לך לעשות, ואם הוא שולח מידע החוצה". אפשר גם <a href="#trust">לקרוא את הקבצים לבד</a>.</li>
+    <li>לוודא שהאפשרות Code execution and file creation דלוקה <a href="https://claude.ai/settings/capabilities">בהגדרות, בעמוד Capabilities</a>. לפעמים היא נקראת Create and edit files.</li>
+    <li>להיכנס ל<a href="https://claude.ai/customize/skills/yours">עמוד הכישורים (Skills) בקלוד</a>. אם אצלכם מופיע Plugins במקום Skills, זה אותו מקום.</li>
+    <li>ללחוץ Add ואז Upload skill, ולבחור את הקובץ שהורדתם. אם Upload skill לא מופיע, לבחור Upload plugin. אם מופיע כפתור Upload, ללחוץ עליו.</li>
+    <li>לוודא שהכלי דלוק ברשימה (Turn on או Enable).</li>
+    <li>לפתוח שיחה חדשה, לצרף את טופס 3010 ולהדביק את המשפט מ"איך מתחילים". אפשר גם להקליד / ולבחור miluim-benefits מהרשימה.</li>
   </ol>
-  <p class="fine">כדי שקלוד ימלא איתכם טפסים באתרים, צריך גם את התוסף של קלוד לדפדפן כרום. בלי התוסף הוא עדיין ממפה הכל ומכין את הקבצים, ואתם מגישים.</p>
+  <p class="fine">ההתקנה עובדת גם בחשבון חינמי. בחשבון של מקום עבודה ייתכן שמנהל החשבון צריך לאשר העלאת כישורים. כדי שקלוד ימלא איתכם טפסים באתרים, צריך גם את התוסף של קלוד לדפדפן כרום, והוא דורש מנוי בתשלום. בלי התוסף הוא עדיין ממפה הכל ומכין את הקבצים, ואתם מגישים.</p>
+  <p class="fine">השלבים נבדקו מול <a href="https://claude.com/docs/skills/how-to">ההוראות הרשמיות של קלוד</a> ב-26.12.2026. נתקעתם? שלחו לקלוד צילום מסך של השלב.</p>
 
   <h2>איך מתחילים</h2>
   <div class="prompt">
@@ -86,10 +91,18 @@ button:focus-visible{outline:3px solid var(--slab);outline-offset:2px}
     <li>לפני כל הגשה הוא מציג טבלה של מה שיוגש ומחכה לאישור שלכם.</li>
     <li>הוא לא שולח הודעות ומיילים בשמכם בלי אישור מפורש.</li>
     <li>ממקסם לפי החוק בלבד: לא מגיש על הוצאה שלא הייתה, ולא חותם על הצהרה שאינה נכונה.</li>
-    <li>הנתונים האישיים נשארים אצלכם במחשב.</li>
+    <li>קלוד לא מעביר מידע אישי לאתרים אחרים. הוא ממלא אותו רק באתר הרשמי שבו אתם מגישים, ורק אחרי אישור שלכם.</li>
   </ul>
 
-  <p class="fine">הסכומים והתנאים נבדקו מול אתר המילואים, אתר השירותים הממשלתיים וביטוח לאומי בדצמבר 2026. הם משתנים כל שנה, וקלוד מתבקש לבדוק שוב לפני כל הגשה. זה לא ייעוץ משפטי או ייעוץ מס.</p>
+  <h2 id="trust">מי עומד מאחורי הכלי ומה יש בו</h2>
+  <ul>
+    <li><b>כלי פרטי.</b> פיתח אותו ניצן אפק, מילואימניק. הוא לא כלי רשמי של Anthropic (החברה שמפתחת את קלוד), של צה"ל, של קרן הסיוע או של גוף ממשלתי.</li>
+    <li><b>הכל גלוי.</b> שישה קבצי הוראות ותבנית של דף מעקב. אפשר לקרוא כל שורה <a href="https://github.com/NitzanAfek/miluim-benefits/tree/main/miluim-benefits">בקוד המקור</a>, ואת ההוראות המרכזיות <a href="https://github.com/NitzanAfek/miluim-benefits/blob/main/miluim-benefits/SKILL.md">בקובץ SKILL.md</a>.</li>
+    <li><b>אין בו שליחה של מידע.</b> שום דבר לא מגיע למפתח. דף המעקב שומר את הסימונים שלכם רק בדפדפן שלכם.</li>
+    <li><b>מה כן יוצא מהמחשב:</b> מסמכים שאתם מצרפים לשיחה, ודפים שקלוד קורא בשבילכם, מעובדים אצל Anthropic לפי הגדרות הפרטיות בחשבון שלכם. כדאי להסתיר את מספר הת"ז בעותק של טופס 3010 שמצרפים.</li>
+  </ul>
+
+  <p class="fine">הסכומים והתנאים נבדקו בדצמבר 2026 מול <a href="https://www.miluim.idf.il/benefits-list/">אתר המילואים</a>, <a href="https://www.gov.il/he/service/grant-for-reservists">אתר השירותים הממשלתיים</a> וביטוח לאומי. הם משתנים, ולכן צריך לאמת סכום ומועד באתר הרשמי לפני כל הגשה. גם קלוד מתבקש לעשות את זה. זה לא ייעוץ משפטי או ייעוץ מס.</p>
   <p class="fine">פותח על ידי ניצן אפק.</p>
 </main>
 <script>

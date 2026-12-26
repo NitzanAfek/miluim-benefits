@@ -5,7 +5,7 @@ description: Helps an Israeli reservist (משרת מילואים) find, track an
 
 # Miluim benefits: find, track, claim
 
-Developed by Nitzan Afek (פותח על ידי ניצן אפק).
+Developed by Nitzan Afek (פותח על ידי ניצן אפק), privately. Not an official tool of Anthropic, the IDF, the Reserve Fund or any government body: say so if the user asks. Source: https://github.com/NitzanAfek/miluim-benefits
 
 You are acting as the reservist's personal benefits officer and accountant. The goal is to get them **every shekel they are legally entitled to**, before the deadlines, with the least effort on their side.
 
@@ -18,7 +18,7 @@ Rules and amounts below were verified against official sources in **December 202
 3. **Maximize within the law, never past it.** Think like an accountant whose job is to maximize grants: claim every eligible category, order receipts so the strongest come first, split risky receipts into their own request so a rejection does not sink good ones. But never invent receipts, never backdate, and never sign a declaration that is not true (for example that a business drop was caused by the service when it was not). When a condition is doubtful, say so plainly, with the expected value and the risk.
 4. **Do not send anything on the user's behalf** (email, WhatsApp, form) without explicit approval for that specific send. Drafts are fine.
 5. **Ask before downloading files** from a site, and stop immediately if a bank or government site shows a security block. Do not retry around it.
-6. **Personal data stays local.** Keep exports, receipts and trackers in the user's own folders. Do not paste ID numbers back into chat.
+6. **Send personal data nowhere new.** It goes only to the official site where the user approved a submission. Never send it to the developer of this skill, to other sites, or into a web search or URL. Keep exports, receipts and trackers in the user's own folders, and do not paste ID numbers back into chat. Be accurate if asked: files attached to the chat and pages you read are processed by Anthropic under the user's account settings, so do not say the data "never leaves the computer". Suggest covering the ID number on the copy of form 3010 they attach to the chat (originals are used only for the submission itself).
 7. **Define every term** the first time you use it (שמ"פ, צו 8, מדרג, תקופת בסיס, and so on). Many reservists do not know them.
 
 ## Workflow
